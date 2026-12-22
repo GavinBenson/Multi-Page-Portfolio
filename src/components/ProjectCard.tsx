@@ -5,6 +5,7 @@ interface ProjectCardProps {
   description: string
   image: string
   gallery?: string[]
+  galleryLabels?: string[]
   techStack: string[]
   url?: string
   fallbackUrl?: string
@@ -15,10 +16,13 @@ export default function ProjectCard({
   description,
   image,
   gallery,
+  galleryLabels,
   techStack,
   url,
   fallbackUrl,
 }: ProjectCardProps) {
+  const isSourceLink = url?.includes('github.com') ?? false
+
   return (
     <div
       className="rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 group border h-full flex flex-col"
@@ -27,7 +31,12 @@ export default function ProjectCard({
         borderColor: 'color-mix(in srgb, var(--text-secondary) 10%, transparent)',
       }}
     >
-      <ProjectMedia title={title} image={image} gallery={gallery} />
+      <ProjectMedia
+        title={title}
+        image={image}
+        gallery={gallery}
+        galleryLabels={galleryLabels}
+      />
       <div className="p-6 flex flex-1 flex-col">
         <h3
           className="text-lg font-semibold tracking-tight mb-2"
@@ -61,14 +70,16 @@ export default function ProjectCard({
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Visit ${title}`}
+              aria-label={
+                isSourceLink ? `View ${title} on GitHub` : `Visit ${title}`
+              }
               className="inline-block px-4 py-2 rounded-md text-xs font-semibold no-underline transition-all duration-200 hover:-translate-y-0.5"
               style={{
                 backgroundColor: 'var(--accent)',
                 color: 'var(--bg)',
               }}
             >
-              Website
+              {isSourceLink ? 'GitHub' : 'Website'}
             </a>
             {fallbackUrl && (
               <a
