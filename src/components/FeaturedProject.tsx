@@ -1,136 +1,211 @@
-'use client'
-
-import Image from 'next/image'
 import SectionReveal from './SectionReveal'
+import BabelGallery from './BabelGallery'
 
-const techStack = ['Next.js', 'React', 'Playwright', 'Tailwind CSS']
+const techStack = ['Next.js', 'TypeScript', 'D3.js', 'Neon Postgres']
 
-const screenshots = [
-  { src: '/img/visualvalidator1.PNG', alt: 'Visual Test Validator — main interface' },
-  { src: '/img/visualvalidator2.png', alt: 'Visual Test Validator — split screen view' },
-  { src: '/img/visualvalidator3.png', alt: 'Visual Test Validator — test results' },
-  { src: '/img/visualvalidator4.png', alt: 'Visual Test Validator — export view' },
+const highlights = [
+  {
+    title: 'Read with intention',
+    detail: 'Pace-aware progress, yearly goals, and what to read next.',
+  },
+  {
+    title: 'Follow reading roads',
+    detail: 'Curated tracks that thread books together into a bigger idea.',
+  },
+  {
+    title: 'Map your polymathy',
+    detail: 'A living atlas of the fields, books, and authors you explore.',
+  },
 ]
 
 export default function FeaturedProject() {
   return (
-    <section id="featured" className="max-w-6xl mx-auto px-6 py-24 lg:py-40">
-      <SectionReveal>
-        <p
-          className="text-xs font-semibold uppercase tracking-wider mb-4"
-          style={{ color: 'var(--accent)' }}
-        >
-          Featured project
-        </p>
-      </SectionReveal>
+    <section
+      id="featured"
+      className="relative isolate overflow-hidden py-24 lg:py-32"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <div
+          className="absolute left-1/2 top-16 h-[600px] w-[960px] -translate-x-1/2 rounded-full opacity-80 blur-[130px]"
+          style={{
+            background:
+              'radial-gradient(closest-side, var(--feature-glow), transparent)',
+          }}
+        />
+        <div
+          className="absolute right-0 top-1/3 h-[320px] w-[320px] rounded-full opacity-50 blur-[120px]"
+          style={{
+            background:
+              'radial-gradient(closest-side, color-mix(in srgb, var(--accent-secondary) 12%, transparent), transparent)',
+          }}
+        />
+      </div>
 
-      <SectionReveal delay={0.05}>
-        <div className="flex items-center gap-4 mb-6">
-          <h2
-            className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            Visual Test Validator
-          </h2>
-          <a
-            href="https://visual-test-validator.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-5 h-5 transition-colors duration-200"
-            style={{ color: 'var(--text-secondary)' }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent)')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
-            aria-label="Visit Visual Test Validator"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
-            </svg>
-          </a>
-        </div>
-      </SectionReveal>
-
-      <SectionReveal delay={0.1}>
-        <p
-          className="text-sm sm:text-base leading-relaxed max-w-3xl mb-10"
-          style={{ color: 'var(--text-secondary)' }}
-        >
-          A tool built in 2 days during an internal hackathon to solve a major QA
-          bottleneck — our team was manually validating 700+ AI-generated test cases
-          trained on our codebase. The validator automates the tedious parts:
-          split-screen ATS preview, step-by-step screenshot capture, pass/fail
-          marking, notes, and CSV export — turning a slow manual process into a
-          seamless, auditable workflow.
-        </p>
-      </SectionReveal>
-
-      <SectionReveal delay={0.15}>
-        <div className="grid sm:grid-cols-3 gap-8 mb-12">
-          <div>
-            <p
-              className="text-xs font-semibold uppercase tracking-wider mb-3"
-              style={{ color: 'var(--accent)' }}
-            >
-              Tech stack
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {techStack.map((tech) => (
+      <div className="max-w-6xl mx-auto px-6">
+        <SectionReveal>
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <div className="flex flex-wrap items-center gap-3 mb-6">
                 <span
-                  key={tech}
-                  className="px-3 py-1 rounded-full text-xs font-medium"
+                  className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em]"
                   style={{
-                    backgroundColor: 'var(--surface)',
-                    color: 'var(--text-secondary)',
+                    borderColor: 'var(--feature-border)',
+                    backgroundColor: 'var(--feature-wash)',
+                    color: 'var(--feature-accent)',
                   }}
                 >
-                  {tech}
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M8 1.5L9.55 5.95L14 7.5L9.55 9.05L8 13.5L6.45 9.05L2 7.5L6.45 5.95L8 1.5Z"
+                      fill="currentColor"
+                    />
+                    <path
+                      d="M13 11.25L13.6 12.9L15.25 13.5L13.6 14.1L13 15.75L12.4 14.1L10.75 13.5L12.4 12.9L13 11.25Z"
+                      fill="currentColor"
+                      opacity="0.7"
+                    />
+                  </svg>
+                  Featured project
                 </span>
+                <span
+                  className="text-[11px] font-semibold uppercase tracking-[0.16em]"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  Personal knowledge OS
+                </span>
+              </div>
+
+              <h2
+                className="font-babel text-7xl sm:text-8xl lg:text-[7rem] leading-[0.82] tracking-[-0.03em]"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(115deg, var(--text-primary) 32%, var(--feature-accent) 125%)',
+                  WebkitBackgroundClip: 'text',
+                  backgroundClip: 'text',
+                  color: 'transparent',
+                }}
+              >
+                Babel
+              </h2>
+
+              <p
+                className="font-babel mt-4 text-2xl italic sm:text-3xl"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                A library for the road to polymathy.
+              </p>
+            </div>
+
+            <div className="flex shrink-0 flex-col items-start gap-4 lg:items-end">
+              <a
+                href="https://babel-woad-pi.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Babel"
+                className="group/cta inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold no-underline transition-all duration-300 hover:-translate-y-0.5"
+                style={{
+                  backgroundColor: 'var(--feature-accent)',
+                  color: 'var(--feature-accent-ink)',
+                  boxShadow: '0 12px 36px -8px var(--feature-glow)',
+                }}
+              >
+                Visit Babel
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5"
+                >
+                  <path
+                    d="M3.5 10.5L10.5 3.5M4.75 3.5H10.5V9.25"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
+
+              <div className="flex flex-wrap gap-2 lg:justify-end">
+                {techStack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border px-3 py-1 text-[11px] font-medium"
+                    style={{
+                      borderColor: 'var(--feature-border)',
+                      backgroundColor: 'var(--feature-wash)',
+                      color: 'var(--text-secondary)',
+                    }}
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </SectionReveal>
+
+        <SectionReveal delay={0.08}>
+          <div className="mt-8 grid items-start gap-8 lg:mt-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+            <p
+              className="max-w-2xl text-base leading-relaxed sm:text-lg"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              Babel turns a reading list into a map of what you know. Set a
+              yearly goal, follow curated reading roads, and watch your polymath
+              profile take shape through a living atlas of books, authors, and
+              ideas.
+            </p>
+
+            <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+              {highlights.map((highlight, index) => (
+                <div
+                  key={highlight.title}
+                  className="flex gap-3.5 border-b pb-4 last:border-b-0 last:pb-0 lg:border-b-0 lg:pb-0"
+                  style={{ borderColor: 'var(--feature-border)' }}
+                >
+                  <span
+                    className="font-babel text-2xl leading-none"
+                    style={{ color: 'var(--feature-accent)' }}
+                    aria-hidden="true"
+                  >
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <p
+                      className="text-sm font-semibold"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
+                      {highlight.title}
+                    </p>
+                    <p
+                      className="mt-1 text-xs leading-relaxed"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
+                      {highlight.detail}
+                    </p>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
-          <div>
-            <p
-              className="text-xs font-semibold uppercase tracking-wider mb-3"
-              style={{ color: 'var(--accent)' }}
-            >
-              Project type
-            </p>
-            <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-              Automation / Internal Tool
-            </p>
-          </div>
-          <div>
-            <p
-              className="text-xs font-semibold uppercase tracking-wider mb-3"
-              style={{ color: 'var(--accent)' }}
-            >
-              Timeline
-            </p>
-            <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-              2 Days
-            </p>
-          </div>
-        </div>
-      </SectionReveal>
+        </SectionReveal>
 
-      <SectionReveal delay={0.2}>
-        <div className="grid sm:grid-cols-2 gap-4">
-          {screenshots.map((img) => (
-            <div
-              key={img.src}
-              className="rounded-lg overflow-hidden"
-              style={{ backgroundColor: 'var(--surface)' }}
-            >
-              <Image
-                src={img.src}
-                alt={img.alt}
-                width={600}
-                height={400}
-                className="w-full h-auto object-cover"
-              />
-            </div>
-          ))}
-        </div>
-      </SectionReveal>
+        <SectionReveal delay={0.12} className="mt-10 lg:mt-12">
+          <BabelGallery />
+        </SectionReveal>
+      </div>
     </section>
   )
 }

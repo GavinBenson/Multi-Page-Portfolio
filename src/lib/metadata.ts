@@ -2,18 +2,18 @@ import type { Metadata } from 'next'
 
 export const siteMetadata: Metadata = {
   title: {
-    default: 'Gavin Benson — QA Engineer & Scrum Master',
+    default: 'Gavin Benson — Software Engineer',
     template: '%s | Gavin Benson',
   },
   description:
-    'QA Engineer and Scrum Master specializing in end-to-end test strategy across SaaS, API, database, and mobile platforms.',
+    'Software Engineer specializing in end-to-end test strategy across SaaS, API, database, and mobile platforms.',
   keywords: [
-    'QA Engineer',
-    'Scrum Master',
+    'Software Engineer',
+    'test strategy',
     'automation testing',
     'Playwright',
     'Selenium',
-    'software testing',
+    'software development',
   ],
   authors: [{ name: 'Gavin Benson' }],
   openGraph: {

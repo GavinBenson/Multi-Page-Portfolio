@@ -51,7 +51,7 @@ export default function Hero() {
           className="text-sm sm:text-base lg:text-lg max-w-[60ch] leading-relaxed"
           style={{ color: 'var(--text-secondary)' }}
         >
-          QA Engineer and Scrum Master at an Inc. 5000 company, specializing in{' '}
+          Software Engineer at an Inc. 5000 company, specializing in{' '}
           <strong style={{ color: 'var(--accent-secondary)' }}>end-to-end test strategy</strong>{' '}
           across SaaS, API, database, and mobile platforms.
         </motion.p>

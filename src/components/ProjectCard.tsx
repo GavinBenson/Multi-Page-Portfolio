@@ -1,9 +1,10 @@
-import Image from 'next/image'
+import ProjectMedia from './ProjectMedia'
 
 interface ProjectCardProps {
   title: string
   description: string
   image: string
+  gallery?: string[]
   techStack: string[]
   url?: string
   fallbackUrl?: string
@@ -13,28 +14,21 @@ export default function ProjectCard({
   title,
   description,
   image,
+  gallery,
   techStack,
   url,
   fallbackUrl,
 }: ProjectCardProps) {
   return (
     <div
-      className="rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 group border"
+      className="rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 group border h-full flex flex-col"
       style={{
         backgroundColor: 'var(--surface)',
         borderColor: 'color-mix(in srgb, var(--text-secondary) 10%, transparent)',
       }}
     >
-      <div className="aspect-video overflow-hidden">
-        <Image
-          src={image}
-          alt={title}
-          width={600}
-          height={340}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-      </div>
-      <div className="p-6">
+      <ProjectMedia title={title} image={image} gallery={gallery} />
+      <div className="p-6 flex flex-1 flex-col">
         <h3
           className="text-lg font-semibold tracking-tight mb-2"
           style={{ color: 'var(--text-primary)' }}
@@ -47,7 +41,7 @@ export default function ProjectCard({
         >
           {description}
         </p>
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className="mt-auto flex flex-wrap gap-2 mb-4">
           {techStack.map((tech) => (
             <span
               key={tech}

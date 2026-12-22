@@ -40,7 +40,7 @@ export default function About() {
               >
                 Hello there! I&apos;m Gavin — a{' '}
                 <strong style={{ color: 'var(--accent-secondary)' }}>
-                  QA Engineer and Scrum Master
+                  Software Engineer
                 </strong>{' '}
                 based in Portland.
               </p>
@@ -58,7 +58,7 @@ export default function About() {
                 style={{ color: 'var(--text-secondary)' }}
               >
                 At Isolved, I wear two hats. As a{' '}
-                <strong style={{ color: 'var(--accent-secondary)' }}>QA Engineer</strong>,
+                <strong style={{ color: 'var(--accent-secondary)' }}>Software Engineer</strong>,
                 I own end-to-end test strategy for an Applicant Tracking System across
                 SaaS, API, database, and mobile domains. As a{' '}
                 <strong style={{ color: 'var(--accent-secondary)' }}>Scrum Master</strong>,

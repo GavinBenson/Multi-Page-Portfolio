@@ -13,6 +13,12 @@
   --accent: #10b981;
   --accent-secondary: #6366f1;
   --accent-glow: rgba(16, 185, 129, 0.15);
+  --feature-accent: #f4c76e;
+  --feature-accent-ink: #17110a;
+  --feature-wash: rgba(244, 199, 110, 0.08);
+  --feature-border: rgba(244, 199, 110, 0.24);
+  --feature-glow: rgba(244, 199, 110, 0.17);
+  --feature-frame: rgba(255, 255, 255, 0.035);
 }
 
 :root.light {
@@ -23,6 +29,16 @@
   --accent: #047857;
   --accent-secondary: #4f46e5;
   --accent-glow: rgba(4, 120, 87, 0.1);
+  --feature-accent: #92400e;
+  --feature-accent-ink: #ffffff;
+  --feature-wash: rgba(180, 83, 9, 0.06);
+  --feature-border: rgba(180, 83, 9, 0.23);
+  --feature-glow: rgba(217, 119, 6, 0.14);
+  --feature-frame: rgba(24, 24, 27, 0.035);
+}
+
+.font-babel {
+  font-family: var(--font-babel), Georgia, 'Times New Roman', serif;
 }
 
 /* ━━━ PALETTE B: Precision (uncomment both blocks, comment A above) ━━━ */
