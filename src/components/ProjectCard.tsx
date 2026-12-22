@@ -6,6 +6,7 @@ interface ProjectCardProps {
   image: string
   techStack: string[]
   url?: string
+  fallbackUrl?: string
 }
 
 export default function ProjectCard({
@@ -14,6 +15,7 @@ export default function ProjectCard({
   image,
   techStack,
   url,
+  fallbackUrl,
 }: ProjectCardProps) {
   return (
     <div
@@ -60,18 +62,33 @@ export default function ProjectCard({
           ))}
         </div>
         {url && (
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block px-4 py-2 rounded-md text-xs font-semibold no-underline transition-all duration-200 hover:-translate-y-0.5"
-            style={{
-              backgroundColor: 'var(--accent)',
-              color: 'var(--bg)',
-            }}
-          >
-            Website
-          </a>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Visit ${title}`}
+              className="inline-block px-4 py-2 rounded-md text-xs font-semibold no-underline transition-all duration-200 hover:-translate-y-0.5"
+              style={{
+                backgroundColor: 'var(--accent)',
+                color: 'var(--bg)',
+              }}
+            >
+              Website
+            </a>
+            {fallbackUrl && (
+              <a
+                href={fallbackUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open the backup link for ${title}`}
+                className="text-xs font-medium no-underline hover:underline underline-offset-4"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                Backup link
+              </a>
+            )}
+          </div>
         )}
       </div>
     </div>

@@ -5,6 +5,39 @@ import ProjectCard from './ProjectCard'
 
 const projects = [
   {
+    title: 'Merisma',
+    description:
+      'A dividend screener that ranks 2,000+ US payers with an adjustable seven-factor M-score, plus a private portfolio tracker for income, tax lots, and a buy plan.',
+    image: '/img/merisma.png',
+    techStack: ['SvelteKit', 'TypeScript', 'Neon Postgres', 'Python'],
+    url: 'https://merisma-smoky.vercel.app',
+  },
+  {
+    title: 'Regimen',
+    description:
+      'A daily supplement routine tracker with stock alerts, evidence-graded stacks, lab results, and optional cloud sync across devices.',
+    image: '/img/regimen.png',
+    techStack: ['Vanilla JS', 'Neon Auth', 'Postgres', 'Vercel'],
+    url: 'https://www.my-regimen.app',
+    fallbackUrl: 'https://supplement-tracker-omega-two.vercel.app',
+  },
+  {
+    title: 'Babel',
+    description:
+      'A personal library and reading tracker for the road to polymathy, with reading tracks, yearly goals, and a visual knowledge atlas.',
+    image: '/img/babel.png',
+    techStack: ['Next.js', 'TypeScript', 'D3.js', 'Neon Postgres'],
+    url: 'https://babel-woad-pi.vercel.app',
+  },
+  {
+    title: 'Energeia',
+    description:
+      'A personal health dashboard connecting nutrition, lifting, and cardio to longevity and bulk goals, with an MCP server that lets Claude coach from the data.',
+    image: '/img/energeia.png',
+    techStack: ['SvelteKit', 'TypeScript', 'Neon Postgres', 'MCP'],
+    url: 'https://energeia-delta.vercel.app',
+  },
+  {
     title: 'QA TestGen',
     description:
       'AI-powered test case generator. Paste a user story or feature description and get structured manual test cases with pre/post-conditions instantly.',
