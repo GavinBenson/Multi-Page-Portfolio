@@ -135,7 +135,13 @@ export default function ImageLightbox({
       window.clearTimeout(focusTimer)
       document.body.style.overflow = previousOverflow
       document.body.style.paddingRight = previousPadding
-      if (previousFocus?.isConnected) previousFocus.focus()
+      if (
+        previousFocus?.isConnected &&
+        previousFocus.getClientRects().length > 0 &&
+        !previousFocus.closest('[aria-hidden="true"]')
+      ) {
+        previousFocus.focus()
+      }
     }
   }, [open, showNext, showPrevious])
 
@@ -151,7 +157,7 @@ export default function ImageLightbox({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={() => onCloseRef.current()}
-          className="fixed inset-0 z-[10000] flex items-center justify-center overflow-y-auto bg-[#03050b]/95 p-3 py-4 backdrop-blur-xl sm:p-6"
+          className="fixed inset-0 z-[10000] flex items-center justify-center overflow-y-auto bg-[#03050b]/70 p-3 py-4 backdrop-blur-md sm:p-6"
         >
           <div
             aria-hidden="true"
@@ -241,7 +247,7 @@ export default function ImageLightbox({
                   src={current.src}
                   alt={current.alt}
                   draggable={false}
-                  className="block h-auto max-h-[70vh] w-auto max-w-full select-none rounded-[18px] border border-white/10 bg-[#f5f4f0] object-contain shadow-[0_36px_100px_-28px_rgba(0,0,0,0.9)] sm:max-h-[73vh]"
+                  className="block h-auto max-h-[70vh] w-auto max-w-full select-none rounded-[18px] bg-[#f5f4f0] object-contain shadow-[0_36px_100px_-28px_rgba(0,0,0,0.9)] sm:max-h-[73vh]"
                 />
               </motion.div>
 
@@ -296,11 +302,8 @@ export default function ImageLightbox({
             </div>
 
             {images.length > 1 && (
-              <div className="mt-4 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-[11px] font-medium tracking-wide text-white/45">
-                  Use ← → to browse · Esc to close
-                </p>
-                <div className="flex max-w-full gap-2 overflow-x-auto p-1 sm:justify-end">
+              <div className="mt-4 flex w-full justify-center">
+                <div className="flex max-w-full gap-2 overflow-x-auto p-1">
                   {images.map((image, imageIndex) => {
                     const active = imageIndex === safeIndex
                     return (

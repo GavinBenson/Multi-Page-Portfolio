@@ -75,7 +75,7 @@ const projects = [
       'A structured workout tracker and program builder with offline set logging, training levels, PRs, and progress insights.',
     image: '/img/workout-app.png',
     gallery: ['/img/forge-today.png', '/img/forge-exercises.png'],
-    galleryLabels: ['Log a set', 'Exercise library'],
+    galleryLabels: ['Phone log', 'Exercise library'],
     techStack: ['Next.js', 'Drizzle', 'Neon', 'Playwright', 'Motion'],
     url: 'https://workout-app-xi-jet.vercel.app',
   },

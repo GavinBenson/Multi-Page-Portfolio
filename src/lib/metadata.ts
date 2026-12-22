@@ -6,14 +6,14 @@ export const siteMetadata: Metadata = {
     template: '%s | Gavin Benson',
   },
   description:
-    'Software Engineer specializing in end-to-end test strategy across SaaS, API, database, and mobile platforms.',
+    'Software Engineer at an Inc. 5000 company, specializing in agentic PHP development and automation on platforms of scale.',
   keywords: [
     'Software Engineer',
-    'test strategy',
-    'automation testing',
-    'Playwright',
-    'Selenium',
-    'software development',
+    'agentic development',
+    'PHP',
+    'SQL',
+    'AIDLC',
+    'automation',
   ],
   authors: [{ name: 'Gavin Benson' }],
   openGraph: {

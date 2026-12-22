@@ -14,7 +14,7 @@ const skillCategories = [
   },
   {
     title: 'Tools',
-    skills: ['Playwright / Selenium', 'Postman / Bruno', 'Next.js / React', 'C++', 'Azure DevOps', 'Git'],
+    skills: ['PHP', 'SQL', 'AIDLC', 'Playwright / Selenium', 'Postman / Bruno', 'Next.js / React', 'C++', 'Azure DevOps', 'Git'],
   },
 ]
 
@@ -59,8 +59,8 @@ export default function About() {
               >
                 At Isolved, I wear two hats. As a{' '}
                 <strong style={{ color: 'var(--accent-secondary)' }}>Software Engineer</strong>,
-                I own end-to-end test strategy for an Applicant Tracking System across
-                SaaS, API, database, and mobile domains. As a{' '}
+                I focus on agentic PHP development and automation for an Applicant
+                Tracking System across SaaS, API, database, and mobile domains. As a{' '}
                 <strong style={{ color: 'var(--accent-secondary)' }}>Scrum Master</strong>,
                 I lead a 7-person agile team — running ceremonies, removing blockers,
                 and building the kind of team culture where sprint goals actually get hit.

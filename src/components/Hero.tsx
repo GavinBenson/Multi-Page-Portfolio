@@ -52,8 +52,10 @@ export default function Hero() {
           style={{ color: 'var(--text-secondary)' }}
         >
           Software Engineer at an Inc. 5000 company, specializing in{' '}
-          <strong style={{ color: 'var(--accent-secondary)' }}>end-to-end test strategy</strong>{' '}
-          across SaaS, API, database, and mobile platforms.
+          <strong style={{ color: 'var(--accent-secondary)' }}>
+            agentic PHP development and automation
+          </strong>{' '}
+          on platforms of scale.
         </motion.p>
 
         <motion.div variants={fadeUp} className="flex gap-4 mt-2">

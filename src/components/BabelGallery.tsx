@@ -1,13 +1,13 @@
 'use client'
 
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import ImageLightbox from './ImageLightbox'
 
 const screenshots = [
   {
     src: '/img/babel.png',
-    alt: 'Babel home dashboard showing a book being read, reading tracks, yearly stats, and a polymath profile',
+    alt: 'Babel home dashboard showing three books being read, active reading tracks, a polymath profile, and yearly reading stats',
     label: 'Dashboard',
   },
   {
@@ -17,7 +17,7 @@ const screenshots = [
   },
   {
     src: '/img/babel-track.png',
-    alt: 'Babel reading track for The Road to Gödel with progress and a book roadmap',
+    alt: 'Babel reading track for The Road to Karamazov with real reading progress and a book roadmap',
     label: 'Reading roads',
   },
   {
@@ -50,14 +50,17 @@ function ExpandIcon() {
 
 export default function BabelGallery() {
   const [hovered, setHovered] = useState(false)
-  const [pinned, setPinned] = useState(false)
+  const [touchOpen, setTouchOpen] = useState(false)
   const [viewerIndex, setViewerIndex] = useState<number | null>(null)
-  const open = hovered || pinned
+  const open = hovered || touchOpen || viewerIndex !== null
 
-  function openViewer(index: number) {
-    if (index > 0) setPinned(true)
-    setViewerIndex(index)
-  }
+  useEffect(() => {
+    const query = window.matchMedia('(hover: none)')
+    const sync = () => setTouchOpen(query.matches)
+    sync()
+    query.addEventListener('change', sync)
+    return () => query.removeEventListener('change', sync)
+  }, [])
 
   return (
     <>
@@ -103,7 +106,7 @@ export default function BabelGallery() {
             >
               <button
                 type="button"
-                onClick={() => openViewer(0)}
+                onClick={() => setViewerIndex(0)}
                 aria-label="Open the Babel dashboard screenshot in the image viewer"
                 className={`group/main absolute inset-x-0 top-0 block w-full cursor-zoom-in overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--feature-accent)] transition-[height,border-radius] duration-700 ${ease} ${
                   open
@@ -115,7 +118,8 @@ export default function BabelGallery() {
                   src={screenshots[0].src}
                   alt={screenshots[0].alt}
                   fill
-                  sizes="(min-width: 1280px) 1120px, (min-width: 1024px) 900px, 100vw"
+                  quality={95}
+                  sizes="(min-width: 1280px) 2240px, (min-width: 1024px) 1800px, 200vw"
                   className="object-cover object-top transition-transform duration-700 group-hover/main:scale-[1.025]"
                 />
                 <span className="pointer-events-none absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white opacity-0 shadow-lg backdrop-blur-md transition-all duration-300 group-hover/main:opacity-100 group-focus-visible/main:opacity-100">
@@ -146,7 +150,7 @@ export default function BabelGallery() {
                     <button
                       type="button"
                       tabIndex={open ? 0 : -1}
-                      onClick={() => openViewer(index + 1)}
+                      onClick={() => setViewerIndex(index + 1)}
                       aria-label={`Enlarge the Babel ${shot.label} screenshot`}
                       className="group/thumb relative block h-full w-full cursor-zoom-in overflow-hidden rounded-[12px] bg-[#f5f4f0] text-left ring-1 ring-black/5 transition-all duration-300 ease-out hover:z-10 hover:scale-[1.045] hover:shadow-[0_18px_45px_-15px_rgba(0,0,0,0.65)] hover:ring-2 hover:ring-[var(--feature-accent)] focus-visible:z-10 focus-visible:scale-[1.045] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--feature-accent)] sm:rounded-[14px]"
                     >
@@ -154,7 +158,8 @@ export default function BabelGallery() {
                         src={shot.src}
                         alt={open ? shot.alt : ''}
                         fill
-                        sizes="(min-width: 1024px) 25vw, 50vw"
+                        quality={95}
+                        sizes="480px"
                         className="object-contain object-center transition-transform duration-700 group-hover/thumb:scale-[1.04]"
                       />
                       <span
@@ -176,72 +181,6 @@ export default function BabelGallery() {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-1">
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1.5" aria-hidden="true">
-              {screenshots.map((shot, index) => (
-                <span
-                  key={shot.src}
-                  className={`h-1 rounded-full transition-all duration-500 ${ease} ${
-                    index === 0 && !open ? 'w-6' : 'w-3'
-                  }`}
-                  style={{
-                    backgroundColor:
-                      open || index === 0
-                        ? 'var(--feature-accent)'
-                        : 'var(--feature-border)',
-                  }}
-                />
-              ))}
-            </span>
-            <span
-              className="text-xs font-medium"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              <span className="hidden sm:inline">
-                {open ? 'Click any image to enlarge' : 'Hover to open'} ·{' '}
-                {screenshots.length} views
-              </span>
-              <span className="sm:hidden">
-                {open ? 'Tap an image to enlarge' : `${screenshots.length} views`}
-              </span>
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              if (pinned) {
-                setPinned(false)
-                setHovered(false)
-              } else {
-                setPinned(true)
-              }
-            }}
-            aria-expanded={open}
-            aria-controls="babel-gallery"
-            className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5"
-            style={{
-              borderColor: pinned ? 'transparent' : 'var(--feature-border)',
-              backgroundColor: pinned ? 'var(--feature-accent)' : 'transparent',
-              color: pinned ? 'var(--feature-accent-ink)' : 'var(--text-primary)',
-            }}
-          >
-            {pinned ? (
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
-            ) : (
-              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <rect x="1.5" y="1.5" width="4.25" height="4.25" rx="1" stroke="currentColor" strokeWidth="1.25" />
-                <rect x="8.25" y="1.5" width="4.25" height="4.25" rx="1" stroke="currentColor" strokeWidth="1.25" />
-                <rect x="1.5" y="8.25" width="4.25" height="4.25" rx="1" stroke="currentColor" strokeWidth="1.25" />
-                <rect x="8.25" y="8.25" width="4.25" height="4.25" rx="1" stroke="currentColor" strokeWidth="1.25" />
-              </svg>
-            )}
-            {pinned ? 'Close gallery' : open ? 'Keep gallery open' : 'Explore gallery'}
-          </button>
-        </div>
       </div>
 
       <ImageLightbox
